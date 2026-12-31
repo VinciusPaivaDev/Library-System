@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Main Page
+    O botão da main page é quem declara o grupo navGroup.
+    Os outros botões só apontam para o grupo (toggleGroup="$navGroup")
+ -->
+<BorderPane fx:id="root" minHeight="520.0" minWidth="760.0" prefHeight="720.0" prefWidth="1100.0"
+            styleClass="root-bg" stylesheets="@../css/main.css"
+            fx:controller="br.com.librarysystem.controller.MainController"
+            xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+
+   <!-- ============================================================
+        BARRA LATERAL (esquerda): troca entre as abas
+        ============================================================ -->
+   <left>
+      <VBox maxWidth="230.0" minWidth="230.0" prefWidth="230.0" styleClass="sidebar">
+         <BorderPane.margin>
+            <Insets right="14.0" />
+         </BorderPane.margin>
+         <children>
+
+            <!-- Logo -->
+            <VBox alignment="CENTER" spacing="2.0">
+               <children>
+                  <Label styleClass="logo-title" text="Biblioteca" />
+                  <Label styleClass="logo-subtitle" text="seu cantinho de leitura" />
+               </children>
+            </VBox>
+
+            <!-- Menu -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox spacing="6.0" styleClass="nav-box">
+                     <children>
+
+                        <!-- onAction: da aba Main Page -->
+                        <ToggleButton fx:id="btnMainPage" maxWidth="Infinity" onAction="#onShowMainPage" selected="true" styleClass="nav-button" text="Main Page">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="navGroup" />
+                           </toggleGroup>
+                           <graphic>
+                              <SVGPath content="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" styleClass="nav-icon" />
+                           </graphic>
+                        </ToggleButton>
+
+                        <!-- onAction: da aba Aluguel -->
+                        <ToggleButton fx:id="btnRentalPage" maxWidth="Infinity" onAction="#onRentalPage" styleClass="nav-button" text="Aluguel" toggleGroup="$navGroup">
+                           <graphic>
+                              <SVGPath content="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" styleClass="nav-icon" />
+                           </graphic>
+                        </ToggleButton>
+
+                        <!-- onAction: da aba Devolução -->
+                        <ToggleButton fx:id="btnReturnPage" maxWidth="Infinity" onAction="#onReturnPage" styleClass="nav-button" text="Devolução" toggleGroup="$navGroup">
+                           <graphic>
+                              <SVGPath content="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" styleClass="nav-icon" />
+                           </graphic>
+                        </ToggleButton>
+
+                        <!-- ============ ABA PARA FUNCIONÁRIOS ============
+                             alterar no futuro este VBox, para ser acessado somente por funcionáriointeiro.
+                             já é possível esconder ele -->
+                        <VBox fx:id="employeeNav" spacing="6.0">
+                           <children>
+
+                              <Label styleClass="nav-section" text="FUNCIONÁRIOS" />
+
+                              <!-- onAction: da aba Adicionar livro -->
+                              <ToggleButton fx:id="btnStockPage" maxWidth="Infinity" onAction="#onStockPage" styleClass="nav-button" text="Estoque" toggleGroup="$navGroup">
+                                 <graphic>
+                                    <SVGPath content="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" styleClass="nav-icon" />
+                                 </graphic>
+                              </ToggleButton>
+
+                              <!-- onAction: da aba Ferramentas extras -->
+                              <ToggleButton fx:id="btnToolsPage" maxWidth="Infinity" onAction="#onToolsPage" styleClass="nav-button" text="Ferramentas extras" toggleGroup="$navGroup">
+                                 <graphic>
+                                    <SVGPath content="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" styleClass="nav-icon" />
+                                 </graphic>
+                              </ToggleButton>
+
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+
+            <!-- Configurações -->
+            <!-- onAction: da aba Configurações -->
+            <ToggleButton fx:id="btnSettings" maxWidth="Infinity" onAction="#onShowSettings" styleClass="nav-button" text="Configurações" toggleGroup="$navGroup">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <graphic>
+                  <SVGPath content="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" styleClass="nav-icon" />
+               </graphic>
+            </ToggleButton>
+
+         </children>
+      </VBox>
+   </left>
+
+   <!-- ============================================================
+        CONTEÚDO (direita): as páginas ficam empilhadas
+        ============================================================ -->
+   <center>
+      <StackPane styleClass="content-card">
+         <children>
+
+            <!-- ======================= PÁGINA: MAIN PAGE ======================= -->
+            <VBox fx:id="mainPage" spacing="18.0" styleClass="page">
+               <children>
+
+                  <!-- Barra de pesquisa -->
+                  <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="top-bar">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" minHeight="38.0" spacing="8.0" styleClass="search-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <SVGPath content="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" scaleX="0.8" scaleY="0.8" styleClass="search-icon" />
+                              <!-- onAction: roda quando aperta Enter na pesquisa -->
+                              <TextField fx:id="searchField" onAction="#onSearch" promptText="Pesquisar na minha biblioteca" styleClass="search-field" HBox.hgrow="ALWAYS" />
+                              <!-- onAction: do botão X que limpa a pesquisa -->
+                              <Button onAction="#onClearSearch" styleClass="clear-button" text="×" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Prateleiras -->
+                  <ScrollPane fx:id="shelvesScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox spacing="30.0" styleClass="shelves-container">
+                           <children>
+
+                              <!-- ============================================================
+                                   PRATELEIRA 1: LIVROS ALUGADOS
+                                   ============================================================ -->
+                              <VBox>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" styleClass="shelf-header">
+                                       <children>
+                                          <Label styleClass="shelf-title" text="Livros alugados" />
+                                       </children>
+                                    </HBox>
+                                    <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" minHeight="165.0" prefHeight="172.0" styleClass="clean-scroll" vbarPolicy="NEVER">
+                                       <content>
+                                          <HBox fx:id="rentedShelf" alignment="BOTTOM_LEFT" spacing="20.0" styleClass="shelf-row" visible="false">
+                                             <children>
+                                                <Label styleClass="reserved" text="RESERVADO: livros alugados entram aqui (rentedShelf)" />
+                                             </children>
+                                          </HBox>
+                                       </content>
+                                    </ScrollPane>
+                                    <Region styleClass="shelf-plank" />
+                                 </children>
+                              </VBox>
+
+                              <!-- ============================================================
+                                   PRATELEIRA 2: LIVROS DEVOLVIDOS
+                                   ============================================================ -->
+                              <VBox>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" styleClass="shelf-header">
+                                       <children>
+                                          <Label styleClass="shelf-title" text="Livros devolvidos" />
+                                       </children>
+                                    </HBox>
+                                    <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" minHeight="165.0" prefHeight="172.0" styleClass="clean-scroll" vbarPolicy="NEVER">
+                                       <content>
+                                          <HBox fx:id="returnedShelf" alignment="BOTTOM_LEFT" spacing="20.0" styleClass="shelf-row" visible="false">
+                                             <children>
+                                                <Label styleClass="reserved" text="RESERVADO: livros devolvidos entram aqui (returnedShelf)" />
+                                             </children>
+                                          </HBox>
+                                       </content>
+                                    </ScrollPane>
+                                    <Region styleClass="shelf-plank" />
+                                 </children>
+                              </VBox>
+
+                           </children>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+
+               </children>
+            </VBox>
+
+            <!-- Está seção fica os include que irão referenciar aos arquivos fxml de suas respectivas paginas -->
+            <!-- ======================= PÁGINA: ALUGUEL ======================= -->
+            <fx:include fx:id="rentalPage" source="Sidebar-Rent.fxml" managed="false" visible="false" />
+
+            <!-- ======================= PÁGINA: DEVOLUÇÃO ======================= -->
+            <fx:include fx:id="returnPage" source="Sidebar-Return.fxml" managed="false" visible="false" />
+
+            <!-- ======================= PÁGINA: ESTOQUE (funcionário) ======================= -->
+            <fx:include fx:id="stockPage" source="Sidebar-Stock.fxml" managed="false" visible="false" />
+
+            <!-- ======================= PÁGINA: FERRAMENTAS EXTRAS (funcionário) ======================= -->
+            <fx:include fx:id="toolsPage" source="Sidebar-Tools.fxml" managed="false" visible="false" />
+
+            <!-- ======================= PÁGINA: CONFIGURAÇÕES ======================= -->
+            <fx:include fx:id="settingsPage" source="Sidebar-Settings.fxml" managed="false" visible="false" />
+
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

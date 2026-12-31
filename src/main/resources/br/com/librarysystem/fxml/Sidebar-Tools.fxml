@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  =====================================================================
+  PÁGINA: FERRAMENTAS EXTRAS
+  =====================================================================
+-->
+
+<VBox prefHeight="560.0" prefWidth="820.0" spacing="14.0" styleClass="page" stylesheets="@../css/main.css"
+      fx:controller="br.com.librarysystem.controller.ToolsController"
+      xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+
+      <!-- Cabeçalho -->
+      <VBox spacing="2.0">
+         <children>
+            <Label styleClass="page-title" text="Ferramentas extras" />
+            <Label styleClass="page-subtitle" text="Recursos adicionais para o dia a dia da biblioteca." />
+            <HBox>
+               <children>
+                  <Label styleClass="badge" text="Exclusivo para funcionários" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <!-- Conteúdo -->
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="settings-list">
+               <children>
+                  <VBox spacing="6.0" styleClass="settings-card">
+                     <children>
+                        <Label styleClass="settings-title" text="Ferramentas" />
+                        <!-- coloque aqui o conteúdo e apague o Label tracejado -->
+                        <VBox fx:id="toolsContent" spacing="10.0">
+                           <children>
+                              <Label maxWidth="Infinity" styleClass="reserved" text="RESERVADO: as ferramentas extras entram aqui (toolsContent)" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+
+   </children>
+</VBox>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  =====================================================================
+  TELA DE CADASTRO
+  =====================================================================
+-->
+<BorderPane fx:id="root" minHeight="560.0" minWidth="420.0" prefHeight="760.0" prefWidth="1080.0"
+            styleClass="cadastro-root" stylesheets="@../css/singup.css"
+            fx:controller="br.com.librarysystem.controller.SingupController"
+            xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+
+   <center>
+      <StackPane>
+         <children>
+
+            <!-- Camada translúcida por cima da imagem da mesa -->
+            <Region mouseTransparent="true" styleClass="cadastro-overlay" />
+
+            <!-- Conteúdo -->
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll">
+               <content>
+                  <VBox alignment="CENTER" styleClass="page">
+                     <children>
+
+                        <!-- Prancheta -->
+                        <StackPane maxHeight="1000.0" maxWidth="840.0" VBox.vgrow="ALWAYS">
+                           <children>
+
+                              <!-- Tábua de madeira da prancheta -->
+                              <VBox styleClass="clipboard">
+                                 <StackPane.margin>
+                                    <Insets top="30.0" />
+                                 </StackPane.margin>
+                                 <children>
+
+                                    <!-- Folha de papel -->
+                                    <VBox spacing="18.0" styleClass="paper" VBox.vgrow="ALWAYS">
+                                       <children>
+
+                                          <!-- Cabeçalho da folha -->
+                                          <VBox spacing="0.0">
+                                             <children>
+                                                <Label styleClass="paper-brand" text="Library-System" />
+                                                <Label styleClass="paper-title" text="Ficha de cadastro" />
+                                                <Label styleClass="paper-subtitle" text="Preencha para criar a sua conta" />
+                                             </children>
+                                          </VBox>
+
+                                          <!-- mensagem de erro ou aviso.
+                                               Aparece como um post-it amarelo -->
+                                          <Label fx:id="messageLabel" managed="false" maxWidth="Infinity" styleClass="sticky" visible="false" wrapText="true" />
+
+                                          <!-- Campo: Nome -->
+                                          <VBox spacing="0.0">
+                                             <children>
+                                                <Label styleClass="note-label" text="Nome:" />
+                                                <TextField fx:id="nameField" promptText="escreva seu nome" styleClass="note-field" />
+                                             </children>
+                                          </VBox>
+
+                                          <!-- Campo: Data de aniversário -->
+                                          <VBox spacing="0.0">
+                                             <children>
+                                                <Label styleClass="note-label" text="Data de aniversário:" />
+                                                <DatePicker fx:id="birthDateField" maxWidth="Infinity" promptText="escolha a data" styleClass="note-date" />
+                                             </children>
+                                          </VBox>
+
+                                          <!-- Campo: Email -->
+                                          <VBox spacing="0.0">
+                                             <children>
+                                                <Label styleClass="note-label" text="Email:" />
+                                                <TextField fx:id="emailField" promptText="escreva seu email" styleClass="note-field" />
+                                             </children>
+                                          </VBox>
+
+                                          <!-- Campo: Senha -->
+                                          <VBox spacing="0.0">
+                                             <children>
+                                                <Label styleClass="note-label" text="Senha:" />
+                                                <PasswordField fx:id="passwordField" promptText="crie uma senha" styleClass="note-field" />
+                                             </children>
+                                          </VBox>
+
+                                          <!-- onAction: do botão Cadastrar -->
+                                          <Button fx:id="registerButton" defaultButton="true" maxWidth="Infinity" onAction="#register" styleClass="note-button" text="Cadastrar" />
+
+                                          <!-- Link para voltar ao login -->
+                                          <HBox alignment="CENTER" spacing="8.0">
+                                             <children>
+                                                <Label styleClass="note-hint" text="Já tem uma conta?" />
+                                                <!-- onAction: link que volta para o login -->
+                                                <Hyperlink onAction="#showLogin" styleClass="note-link" text="Entrar" />
+                                             </children>
+                                          </HBox>
+
+                                       </children>
+                                    </VBox>
+
+                                 </children>
+                              </VBox>
+
+                              <!-- Clipe de metal no topo da prancheta -->
+                              <StackPane maxHeight="60.0" maxWidth="200.0" mouseTransparent="true" styleClass="clip" StackPane.alignment="TOP_CENTER">
+                                 <children>
+                                    <Region maxHeight="14.0" maxWidth="124.0" styleClass="clip-slot" />
+                                 </children>
+                              </StackPane>
+
+                           </children>
+                        </StackPane>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

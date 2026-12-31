@@ -1,0 +1,272 @@
+/* =====================================================================
+   VISUAL DA TELA DE CADASTRO (prancheta de anotações sobre uma mesa)
+
+   Camadas, de baixo para cima:
+     1) imagem da mesa ......... .cadastro-root
+     2) camada translúcida ..... .cadastro-overlay
+     3) tábua da prancheta ..... .clipboard
+     4) folha de papel ......... .paper
+     5) clipe de metal ......... .clip
+
+   COMO AUMENTAR OU DIMINUIR A PRANCHETA
+     - Largura máxima: maxWidth do StackPane "prancheta" no Logup-UI.fxml (840).
+     - Letras: os números "font-size" abaixo (título 50, campos 26...).
+     - Espaço dentro da folha: .paper, "-fx-padding".
+
+   Para mudar uma cor, troque o código #XXXXXX.
+   Em rgba(R, G, B, A) o último número é a transparência:
+   0 = invisível, 1 = totalmente sólido.
+
+   Cores usadas:
+     papel creme ......... #FBF6E9      caneta (azul) .... #253A66
+     lápis (rótulos) ..... #5A5047      linhas ........... #9AA0AE
+     madeira escura ...... #5E3E27      verde (botão) .... #4F6F52
+   ===================================================================== */
+
+
+/* ---------- Fonte de letra de mão ----------
+   A fonte Patrick Hand está na pasta fonts (licença livre OFL).
+   ALTERAR: confira o caminho do arquivo abaixo.
+   Se a letra de mão não aparecer (acontece em alguns Linux), instale a fonte
+   no sistema: abra o arquivo PatrickHand-Regular.ttf e clique em instalar,
+   ou copie para a pasta ~/.fonts. */
+@font-face {
+    font-family: 'Patrick Hand';
+    src: url('../fonts/PatrickHand-Regular.ttf');
+}
+
+.cadastro-root,
+.cadastro-root .label,
+.cadastro-root .text-field,
+.cadastro-root .password-field,
+.cadastro-root .date-picker,
+.cadastro-root .button,
+.cadastro-root .hyperlink {
+    -fx-font-family: "Patrick Hand";
+}
+
+
+/* ---------- 1) Imagem da mesa ----------
+   ALTERAR: caminho da imagem. Ele começa na pasta deste CSS:
+   "../images/" = pasta images ao lado da pasta css.
+   Se a imagem não for encontrada, aparece o degradê marrom abaixo. */
+.cadastro-root {
+    -fx-background-color: linear-gradient(to bottom right, #8A6038, #6E4A2B);
+    -fx-background-image: url("../img/fundo-cadastro.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+
+/* ---------- 2) Camada translúcida sobre a mesa ----------
+   ALTERAR: troque o último número (0.20):
+     0.00 = mesa como na foto      0.20 = equilibrado      0.50 = mesa bem escura */
+.cadastro-overlay {
+    -fx-background-color: rgba(20, 12, 6, 0.20);
+}
+
+/* espaço entre a prancheta e as bordas da janela */
+.page {
+    -fx-padding: 22 28 30 28;
+}
+
+
+/* ---------- 3) Tábua da prancheta ---------- */
+.clipboard {
+    -fx-background-color: #3E2616, linear-gradient(to bottom right, #7A5236, #5E3E27);
+    -fx-background-insets: 0, 3;
+    -fx-background-radius: 20, 17;
+    -fx-padding: 52 36 40 36;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.60), 36, 0.15, 0, 16);
+}
+
+
+/* ---------- 4) Folha de papel ---------- */
+.paper {
+    -fx-background-color: #FBF6E9;
+    -fx-background-radius: 4;
+    -fx-padding: 34 44 30 84;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 8, 0.1, 0, 2);
+
+    /* linha vermelha da margem, como em um caderno */
+    -fx-border-color: transparent transparent transparent rgba(205, 92, 84, 0.55);
+    -fx-border-width: 0 0 0 2;
+    -fx-border-insets: 0 0 0 60;
+}
+
+.paper-brand {
+    -fx-font-size: 20px;
+    -fx-text-fill: #8B7560;
+}
+
+.paper-title {
+    -fx-font-size: 50px;
+    -fx-text-fill: #253A66;
+}
+
+.paper-subtitle {
+    -fx-font-size: 22px;
+    -fx-text-fill: #5A5047;
+}
+
+/* rótulos dos campos, escritos a lápis */
+.note-label {
+    -fx-font-size: 22px;
+    -fx-text-fill: #5A5047;
+}
+
+/* campos: só uma linha embaixo, como espaços para preencher; o texto é a caneta azul */
+.note-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #9AA0AE transparent;
+    -fx-border-width: 0 0 1.5 0;
+    -fx-padding: 2 2 6 2;
+    -fx-text-fill: #253A66;
+    -fx-prompt-text-fill: rgba(90, 80, 71, 0.40);
+    -fx-font-size: 26px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.note-field:focused {
+    -fx-border-color: transparent transparent #253A66 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+/* DatePicker */
+.note-date {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #9AA0AE transparent;
+    -fx-border-width: 0 0 1.5 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    /* cor do ícone de calendário */
+    -fx-mark-color: #5A5047;
+    -fx-mark-highlight-color: transparent;
+}
+
+.note-date:focused {
+    -fx-border-color: transparent transparent #253A66 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.note-date > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2 2 6 2;
+    -fx-text-fill: #253A66;
+    -fx-prompt-text-fill: rgba(90, 80, 71, 0.40);
+    -fx-font-size: 26px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.note-date > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* botão Cadastrar */
+.note-button {
+    -fx-background-color: #4F6F52;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-text-fill: #FBF6E9;
+    -fx-font-size: 30px;
+    -fx-padding: 8 20 10 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0.1, 0, 3);
+}
+
+.note-button:hover {
+    -fx-background-color: #3E5A41;
+}
+
+.note-button:pressed {
+    -fx-background-color: #345037;
+}
+
+/* texto e link de baixo */
+.note-hint {
+    -fx-font-size: 22px;
+    -fx-text-fill: #5A5047;
+}
+
+.note-link,
+.note-link:visited {
+    -fx-text-fill: #253A66;
+    -fx-font-size: 22px;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.note-link:hover {
+    -fx-text-fill: #4F6F52;
+}
+
+/* mensagem de erro (RESERVADA, começa escondida): um post-it amarelo */
+.sticky {
+    -fx-background-color: #FFF1A6;
+    -fx-padding: 14 18;
+    -fx-text-fill: #5B4A12;
+    -fx-font-size: 22px;
+    -fx-rotate: -1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 8, 0.1, 2, 3);
+}
+
+
+/* ---------- 5) Clipe de metal ---------- */
+.clip {
+    -fx-background-color: linear-gradient(to bottom, #EDEDEF, #B3B5BA 55%, #85878D);
+    -fx-background-radius: 11;
+    -fx-border-color: #5F6166;
+    -fx-border-radius: 11;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 10, 0.2, 0, 5);
+}
+
+.clip-slot {
+    -fx-background-color: #4A4C52;
+    -fx-background-radius: 7;
+}
+
+
+/* ---------- ScrollPane transparente (a tela rola se a janela ficar baixa) ---------- */
+.clean-scroll,
+.clean-scroll > .viewport,
+.clean-scroll > .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.clean-scroll .scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.clean-scroll .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.clean-scroll .scroll-bar .thumb {
+    -fx-background-color: rgba(251, 246, 233, 0.35);
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.clean-scroll .scroll-bar .increment-button,
+.clean-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.clean-scroll .scroll-bar .increment-arrow,
+.clean-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}

@@ -1,6 +1,7 @@
 package br.com.librarysystem.model.entities;
 
 import br.com.librarysystem.model.enums.BookGenre;
+import br.com.librarysystem.model.enums.BookStatus;
 import br.com.librarysystem.model.enums.IndicativeRating;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
@@ -12,27 +13,63 @@ public class Book {
 
     private static final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+    private Long bookId;
+    private String isbn;
     private String title;
     private String author;
-    private String isbn;
     private String publisher;
     @JsonFormat(pattern = "dd/MM/yyyy")
     private LocalDate releaseDate;
     private IndicativeRating recommendAge;
-    private BookGenre bookGenre;
+    private BookGenre genre;
+    private BookStatus status;
+    private Integer quantity;
 
     public Book () {
     }
-
-    public Book(String title, String author, String isbn, String publisher,
-                LocalDate releaseDate, IndicativeRating recommendAge, BookGenre bookGenre) {
+    // construtor para primeiro uso
+    public Book(String isbn, String title, String author, String publisher, LocalDate releaseDate,
+                IndicativeRating recommendAge, BookGenre genre, BookStatus status, Integer quantity) {
+        this.isbn = isbn;
         this.title = title;
         this.author = author;
-        this.isbn = isbn;
         this.publisher = publisher;
         this.releaseDate = releaseDate;
         this.recommendAge = recommendAge;
-        this.bookGenre = bookGenre;
+        this.genre = genre;
+        this.status = status;
+        this.quantity = quantity;
+    }
+    // construtor para quando pegar o livro do banco de dados
+    public Book(Long bookId, String isbn, String title, String author, String publisher,
+                LocalDate releaseDate, IndicativeRating recommendAge, BookGenre genre,
+                BookStatus status, Integer quantity) {
+        this.bookId = bookId;
+        this.isbn = isbn;
+        this.title = title;
+        this.author = author;
+        this.publisher = publisher;
+        this.releaseDate = releaseDate;
+        this.recommendAge = recommendAge;
+        this.genre = genre;
+        this.status = status;
+        this.quantity = quantity;
+    }
+
+    public Long getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(Long bookId) {
+        this.bookId = bookId;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 
     public String getTitle() {
@@ -49,14 +86,6 @@ public class Book {
 
     public void setAuthor(String author) {
         this.author = author;
-    }
-
-    public String getIsbn() {
-        return isbn;
-    }
-
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
     }
 
     public String getPublisher() {
@@ -83,12 +112,28 @@ public class Book {
         this.recommendAge = recommendAge;
     }
 
-    public BookGenre getBookGenre() {
-        return bookGenre;
+    public BookGenre getGenre() {
+        return genre;
     }
 
-    public void setBookGenre(BookGenre bookGenre) {
-        this.bookGenre = bookGenre;
+    public void setGenre(BookGenre genre) {
+        this.genre = genre;
+    }
+
+    public BookStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(BookStatus status) {
+        this.status = status;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 
     @Override
@@ -106,13 +151,16 @@ public class Book {
     @Override
     public String toString() {
         return "Book{" +
-                "title='" + title + '\'' +
-                ", author='" + author + '\'' +
+                "Id: " + bookId +
                 ", isbn='" + isbn + '\'' +
+                ", title='" + title + '\'' +
+                ", author='" + author + '\'' +
                 ", publisher='" + publisher + '\'' +
                 ", releaseDate=" + releaseDate.format(fmt) +
                 ", recommendAge=" + recommendAge +
-                ", bookGenre=" + bookGenre +
+                ", bookGenre=" + genre +
+                ", bookStatus=" + status +
+                ", quantity=" + quantity +
                 '}';
     }
 }

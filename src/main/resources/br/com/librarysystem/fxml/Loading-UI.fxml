@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- TELA DE LOAD -->
+<StackPane fx:id="root" minHeight="260.0" minWidth="340.0" prefHeight="720.0" prefWidth="1080.0"
+           styleClass="loading-root" stylesheets="@../css/loading.css"
+           fx:controller="br.com.librarysystem.ui.startup.ProgressBar"
+           xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+
+      <!-- Camada translúcida por cima da imagem (a cor e a força estão no loading.css) -->
+      <Region mouseTransparent="true" styleClass="loading-overlay" />
+
+      <!-- Conteúdo centralizado -->
+      <VBox alignment="CENTER" spacing="20.0" styleClass="loading-content">
+         <children>
+
+            <!-- Logo -->
+            <StackPane>
+               <children>
+                  <Circle radius="34.0" styleClass="brand-circle" />
+                  <SVGPath content="M4 5 C7 4 10 4.5 12 6.5 C14 4.5 17 4 20 5 V18 C17 17 14 17.5 12 19.5 C10 17.5 7 17 4 18 Z M12 6.5 V19.5" scaleX="1.7" scaleY="1.7" styleClass="brand-icon" />
+               </children>
+            </StackPane>
+
+            <!-- Nome do sistema -->
+            <VBox alignment="CENTER" spacing="4.0">
+               <children>
+                  <Label styleClass="app-title" text="Library-System" />
+                  <Label styleClass="app-tagline" text="seu cantinho de leitura" />
+               </children>
+            </VBox>
+
+            <!-- Indicador de progresso (o tamanho está em prefWidth e prefHeight) -->
+            <ProgressIndicator fx:id="loadingIndicator" maxHeight="56.0" maxWidth="56.0" minHeight="56.0" minWidth="56.0" prefHeight="56.0" prefWidth="56.0" progress="-1.0" styleClass="loading-indicator" />
+
+            <!-- RESERVADO: mensagem do que está sendo carregado -->
+            <Label fx:id="loadingMessageLabel" maxWidth="360.0" styleClass="loading-message" text="Carregando..." textAlignment="CENTER" wrapText="true" />
+
+         </children>
+      </VBox>
+
+   </children>
+</StackPane>

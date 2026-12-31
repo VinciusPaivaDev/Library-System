@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane fx:id="root" minHeight="520.0" minWidth="360.0" prefHeight="720.0" prefWidth="1080.0"
+            styleClass="auth-root" stylesheets="@../css/login.css"
+            fx:controller="br.com.librarysystem.controller.LoginController"
+            xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+
+   <center>
+      <StackPane>
+         <children>
+
+            <!-- Camada translúcida por cima da imagem -->
+            <Region mouseTransparent="true" styleClass="auth-overlay" />
+
+            <!-- Conteúdo -->
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll">
+               <content>
+                  <VBox alignment="CENTER" spacing="26.0" styleClass="auth-page">
+                     <children>
+
+                        <!-- Marca do sistema -->
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <StackPane>
+                                 <children>
+                                    <Circle radius="30.0" styleClass="brand-circle" />
+                                    <SVGPath content="M4 5 C7 4 10 4.5 12 6.5 C14 4.5 17 4 20 5 V18 C17 17 14 17.5 12 19.5 C10 17.5 7 17 4 18 Z M12 6.5 V19.5" scaleX="1.5" scaleY="1.5" styleClass="brand-icon" />
+                                 </children>
+                              </StackPane>
+                              <Label styleClass="app-title" text="Library-System" />
+                              <Label styleClass="app-tagline" text="seu cantinho de leitura" />
+                           </children>
+                        </VBox>
+
+                        <!-- Cartão do login -->
+                        <VBox maxWidth="420.0" spacing="18.0" styleClass="auth-card">
+                           <children>
+
+                              <!-- Título -->
+                              <VBox alignment="CENTER" spacing="4.0">
+                                 <children>
+                                    <Label styleClass="auth-title" text="Login" />
+                                    <Label styleClass="auth-subtitle" text="Bem-vindo de volta!" />
+                                 </children>
+                              </VBox>
+
+                              <!-- mensagem de erro em caso de senha ou email incorreto -->
+                              <Label fx:id="messageLabel" managed="false" maxWidth="Infinity" styleClass="message" visible="false" wrapText="true" />
+
+                              <!-- Campo: Email -->
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Email" />
+                                    <TextField fx:id="emailField" promptText="Digite seu email" styleClass="auth-field" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Campo: Senha -->
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Senha" />
+                                    <StackPane  alignment="CENTER">
+                                       <PasswordField fx:id="passwordField" promptText="Digite sua senha" styleClass="auth-field" visible="true"/>
+                                       <TextField fx:id="passwordDisplayedField" promptText="Digite sua senha" styleClass="auth-field" visible="false"/>
+                                    </StackPane>
+                                 </children>
+                              </VBox>
+
+                              <!-- onAction: Mostrar senha -->
+                              <CheckBox fx:id="checkPassword" onAction="#showPassword" styleClass="auth-check" text="Mostrar senha" />
+
+                              <!-- onAction: do botão Login -->
+                              <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" onAction="#login" styleClass="primary-button" text="Login" />
+
+                              <!-- Link para a tela de cadastro -->
+                              <HBox alignment="CENTER" spacing="4.0">
+                                 <children>
+                                    <Label styleClass="auth-hint" text="Não tem uma conta?" />
+                                    <!-- onAction: link que abre o cadastro -->
+                                    <Hyperlink onAction="#showSignup" styleClass="auth-link" text="Criar" />
+                                 </children>
+                              </HBox>
+
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

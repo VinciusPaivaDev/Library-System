@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- PÁGINA DE BUSCA -->
+
+<BorderPane fx:id="root" minHeight="480.0" minWidth="720.0" prefHeight="720.0" prefWidth="1100.0"
+            styleClass="root-bg" stylesheets="@../css/main.css"
+            fx:controller="br.com.librarysystem.controller.SearchController"
+            xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+
+   <center>
+      <StackPane styleClass="content-card">
+         <children>
+
+            <VBox fx:id="searchPage" spacing="14.0" styleClass="page">
+               <children>
+
+                  <!-- Barra de pesquisa -->
+                  <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="top-bar">
+                     <children>
+                        <!-- onAction: Volta para a página inicial -->
+                        <Button graphicTextGap="8.0" onAction="#backToMainPage" styleClass="ghost-button" text="Voltar">
+                           <graphic>
+                              <SVGPath content="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" styleClass="nav-icon" />
+                           </graphic>
+                        </Button>
+                        <HBox alignment="CENTER_LEFT" minHeight="38.0" spacing="8.0" styleClass="search-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <SVGPath content="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" scaleX="0.8" scaleY="0.8" styleClass="search-icon" />
+                              <!-- onAction: pesquisa a palavra digita -->
+                              <TextField fx:id="searchField" onAction="#searchBook" promptText="Pesquisar na minha biblioteca" styleClass="search-field" HBox.hgrow="ALWAYS" />
+                              <!-- onAction: limpa o campo de busca -->
+                              <Button onAction="#clearSearch" styleClass="clear-button" text="×" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Cabeçalho dos resultados  -->
+                  <HBox alignment="CENTER_LEFT" styleClass="results-header">
+                     <children>
+                        <Label fx:id="resultsTitleLabel" styleClass="results-title" text="Resultados da busca" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="resultsCountLabel" styleClass="results-count" text="0 livros" />
+                     </children>
+                  </HBox>
+
+                  <!-- RESERVADO: aviso de "nenhum livro encontrado". Começa escondido:
+                       use setText, setVisible(true) e setManaged(true). -->
+                  <Label fx:id="emptyResultsLabel" managed="false" maxWidth="Infinity" styleClass="empty-results" text="Nenhum livro encontrado para esta pesquisa." visible="false" wrapText="true" />
+
+                  <!-- ============================================================
+                       ESTANTES (todos os livros da busca, misturados)
+                       RESERVADO: o FlowPane booksContainer é onde os livros entram.
+                       Apague o Label tracejado quando for usar.
+                       ============================================================ -->
+                  <ScrollPane fx:id="booksScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="clean-scroll" VBox.vgrow="ALWAYS">
+                     <content>
+                        <VBox fx:id="shelfRoot">
+                           <FlowPane fx:id="booksContainer" alignment="TOP_LEFT" hgap="20.0" rowValignment="TOP" styleClass="books-shelf" vgap="36.0">
+                              <children>
+
+                              </children>
+                           </FlowPane>
+                           <Region fx:id="bookShelf" styleClass="shelf-plank" visible="true"/>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+
+               </children>
+            </VBox>
+
+         </children>
+      </StackPane>
+   </center>
+</BorderPane>

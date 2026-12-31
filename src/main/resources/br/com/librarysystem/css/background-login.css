@@ -1,0 +1,7 @@
+.login-root {
+    -fx-background-image: url("../img/library-wallpaper.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+

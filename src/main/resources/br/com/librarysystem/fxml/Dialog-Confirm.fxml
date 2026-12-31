@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- POP-UP: CONFIRMAR ESCOLHAS -->
+<StackPane fx:id="root" minWidth="360.0" prefWidth="520.0" styleClass="dialog-root" stylesheets="@../css/dialog.css"
+           fx:controller="br.com.librarysystem.ui.dialog.DialogConfirm"
+           xmlns="http://javafx.com/javafx/25.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+
+      <VBox alignment="CENTER" maxWidth="460.0" spacing="14.0" styleClass="dialog-card">
+         <children>
+
+            <!-- Ícone de pergunta -->
+            <StackPane>
+               <children>
+                  <Circle radius="30.0" styleClass="dialog-icon-circle" />
+                  <SVGPath content="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" scaleX="1.5" scaleY="1.5" styleClass="dialog-icon" />
+               </children>
+            </StackPane>
+
+            <!-- Título e mensagem -->
+            <Label fx:id="dialogTitleLabel" maxWidth="Infinity" styleClass="dialog-title" text="" textAlignment="CENTER" wrapText="true" />
+            <Label fx:id="dialogMessageLabel" maxWidth="Infinity" styleClass="dialog-message" text="" textAlignment="CENTER" wrapText="true" />
+
+            <!-- Resumo das escolhas -->
+            <VBox fx:id="dialogDetailsBox" maxWidth="Infinity" spacing="6.0" styleClass="dialog-details">
+               <children>
+                  <Label maxWidth="Infinity" styleClass="reserved" text="o resumo das escolhas entra aqui, como os livros a serem alugados" wrapText="true" />
+               </children>
+            </VBox>
+
+            <!-- Botões: Esc cancela e Enter confirma -->
+            <HBox alignment="CENTER" spacing="12.0">
+               <children>
+                  <!-- onAction: do botão Cancelar -->
+                  <Button cancelButton="true" maxWidth="Infinity" onAction="#onCancel" styleClass="ghost-button" text="Cancelar" HBox.hgrow="ALWAYS" />
+                  <!-- onAction: do botão Confirmar -->
+                  <Button defaultButton="true" maxWidth="Infinity" onAction="#onConfirm" styleClass="primary-button" text="Confirmar" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+
+   </children>
+</StackPane>

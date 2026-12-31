@@ -1,0 +1,92 @@
+/* =====================================================================
+   VISUAL DA TELA DE LOAD (só desta tela; os pop-ups usam o dialog.css)
+
+   Camadas, de baixo para cima:
+     1) imagem de fundo ........ .loading-root     (biblioteca)
+     2) camada translúcida ..... .loading-overlay  (escurece a imagem)
+     3) conteúdo ............... logo, título, indicador e mensagem
+
+   Para mudar uma cor, troque o código #XXXXXX.
+   Em rgba(R, G, B, A) o último número é a transparência:
+   0 = invisível, 1 = totalmente sólido.
+
+   Cores usadas:
+     texto claro ......... #FBF3E3      texto suave ...... #EADBC2
+     verde (logo) ........ #4F6F52      verde claro (giro) #8FC79A
+   ===================================================================== */
+
+
+/* ---------- 1) Imagem de fundo ----------
+   ALTERAR: caminho da imagem. Ele começa na pasta deste CSS:
+   "../images/" = pasta images ao lado da pasta css.
+   Se a imagem não for encontrada, aparece o degradê escuro abaixo. */
+.loading-root {
+    -fx-background-color: linear-gradient(to bottom right, #2B2119, #3A2A1D);
+    -fx-background-image: url("../images/fundo-login.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+
+/* ---------- 2) Camada translúcida sobre a imagem ----------
+   ALTERAR: troque o último número (0.50):
+     0.20 = imagem bem visível      0.50 = equilibrado      0.80 = imagem bem escura */
+.loading-overlay {
+    -fx-background-color: rgba(18, 12, 8, 0.50);
+}
+
+.loading-content {
+    -fx-padding: 30;
+}
+
+.label {
+    -fx-text-fill: #FBF3E3;
+}
+
+
+/* ---------- Logo e nome ---------- */
+.brand-circle {
+    -fx-fill: #4F6F52;
+    -fx-stroke: rgba(251, 248, 242, 0.55);
+    -fx-stroke-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 14, 0.1, 0, 4);
+}
+
+.brand-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #FBF8F2;
+    -fx-stroke-width: 1.4;
+    -fx-stroke-line-join: round;
+    -fx-stroke-line-cap: round;
+}
+
+.app-title {
+    -fx-font-family: "Georgia", "Serif";
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FBF3E3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 10, 0.2, 0, 2);
+}
+
+.app-tagline {
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-text-fill: #EADBC2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.2, 0, 1);
+}
+
+
+/* ---------- Indicador de progresso ----------
+   ALTERAR: -fx-progress-color é a cor do círculo girando.
+   O tamanho está no FXML (prefWidth e prefHeight do loadingIndicator). */
+.loading-indicator {
+    -fx-progress-color: #8FC79A;
+}
+
+/* ---------- Mensagem ---------- */
+.loading-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #EADBC2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.65), 6, 0.2, 0, 1);
+}
